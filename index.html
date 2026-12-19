@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adın Soyadın — Kişisel Site</title>
+<meta name="description" content="Adın Soyadın'ın kişisel sitesi ve projeleri.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f1115;
+    --kart: #171a21;
+    --cizgi: #262b36;
+    --yazi: #e8eaf0;
+    --soluk: #9aa3b2;
+    --vurgu: #f5c518;   /* sarı */
+    --vurgu2: #3b82f6;  /* lacivert-mavi */
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Inter", system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--yazi);
+    line-height: 1.6;
+  }
+  a { color: inherit; }
+  .kap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+
+  /* Üst menü */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(15,17,21,.85); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--cizgi);
+  }
+  nav .kap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  nav .logo { font-weight: 800; text-decoration: none; }
+  nav .logo span { color: var(--vurgu); }
+  nav ul { list-style: none; display: flex; gap: 22px; }
+  nav ul a { text-decoration: none; color: var(--soluk); font-size: 15px; }
+  nav ul a:hover { color: var(--yazi); }
+
+  /* Giriş */
+  header { padding: 110px 0 90px; }
+  .rozet {
+    display: inline-block; font-size: 13px; color: var(--vurgu);
+    border: 1px solid rgba(245,197,24,.35); border-radius: 999px;
+    padding: 4px 12px; margin-bottom: 22px;
+  }
+  h1 { font-size: clamp(38px, 7vw, 64px); line-height: 1.1; font-weight: 800; }
+  h1 .renkli {
+    background: linear-gradient(90deg, var(--vurgu), var(--vurgu2));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  header p { color: var(--soluk); font-size: 19px; max-width: 560px; margin-top: 20px; }
+  .butonlar { display: flex; gap: 12px; margin-top: 34px; flex-wrap: wrap; }
+  .buton {
+    text-decoration: none; padding: 12px 22px; border-radius: 10px; font-weight: 600;
+    border: 1px solid var(--cizgi); transition: transform .15s, background .15s;
+  }
+  .buton:hover { transform: translateY(-2px); }
+  .buton.ana { background: var(--vurgu); color: #111; border-color: var(--vurgu); }
+
+  /* Bölümler */
+  section { padding: 70px 0; border-top: 1px solid var(--cizgi); }
+  h2 { font-size: 28px; margin-bottom: 26px; }
+  h2::before { content: "# "; color: var(--vurgu); }
+  .hakkimda p { color: var(--soluk); font-size: 17px; margin-bottom: 14px; max-width: 680px; }
+  .etiketler { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .etiket {
+    font-size: 14px; padding: 5px 12px; border-radius: 8px;
+    background: var(--kart); border: 1px solid var(--cizgi);
+  }
+
+  .projeler { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
+  .proje {
+    background: var(--kart); border: 1px solid var(--cizgi); border-radius: 14px;
+    padding: 24px; transition: border-color .2s, transform .2s;
+  }
+  .proje:hover { border-color: var(--vurgu2); transform: translateY(-3px); }
+  .proje .ikon { font-size: 30px; }
+  .proje h3 { margin: 12px 0 8px; font-size: 19px; }
+  .proje p { color: var(--soluk); font-size: 15px; }
+  .proje .teknik { margin-top: 14px; font-size: 13px; color: var(--vurgu2); }
+  .proje.yakinda { opacity: .55; border-style: dashed; }
+
+  .iletisim p { color: var(--soluk); margin-bottom: 22px; }
+  .baglantilar { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  footer { text-align: center; color: var(--soluk); font-size: 14px; padding: 40px 0; border-top: 1px solid var(--cizgi); }
+
+  @media (max-width: 560px) {
+    nav ul { gap: 14px; }
+    header { padding: 70px 0 60px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="kap">
+    <a class="logo" href="#">Andromuro<span>.</span></a>
+    <ul>
+      <li><a href="#hakkimda">Hakkımda</a></li>
+      <li><a href="#projeler">Projeler</a></li>
+      <li><a href="#iletisim">İletişim</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header>
+  <div class="kap">
+    <span class="rozet">👋 Merhaba, hoş geldin</span>
+    <h1>Ben <span class="renkli">Adın Soyadın</span></h1>
+    <p>Kısa bir tanıtım cümlesi: ne yaptığını ve neyle ilgilendiğini anlatan bir iki satır.</p>
+    <div class="butonlar">
+      <a class="buton ana" href="#projeler">Projelerime bak</a>
+      <a class="buton" href="#iletisim">İletişime geç</a>
+    </div>
+  </div>
+</header>
+
+<section id="hakkimda" class="hakkimda">
+  <div class="kap">
+    <h2>Hakkımda</h2>
+    <p>Buraya kendini birkaç cümleyle anlat: nerelisin, ne okuyorsun ya da ne iş yapıyorsun, boş zamanlarında nelerle uğraşıyorsun.</p>
+    <p>Sarı-lacivert bir kalp, teknolojiye merak ve otomasyonla hayatı kolaylaştırma sevdası. 💛💙</p>
+    <div class="etiketler">
+      <span class="etiket">🐍 Python</span>
+      <span class="etiket">⚙️ GitHub Actions</span>
+      <span class="etiket">📰 Otomasyon</span>
+      <span class="etiket">⚽ Futbol</span>
+    </div>
+  </div>
+</section>
+
+<section id="projeler">
+  <div class="kap">
+    <h2>Projeler</h2>
+    <div class="projeler">
+      <div class="proje">
+        <div class="ikon">📰</div>
+        <h3>Günlük Haber Özeti</h3>
+        <p>Her sabah 08:00'de piyasa verileri, Fenerbahçe, ekonomi, spor ve teknoloji haberlerini toplayıp benzer haberleri gruplayan ve özetini mail olarak gönderen otomatik sistem.</p>
+        <div class="teknik">Python · RSS · scikit-learn · GitHub Actions</div>
+      </div>
+      <div class="proje yakinda">
+        <div class="ikon">🚧</div>
+        <h3>Sıradaki proje</h3>
+        <p>Yakında burada.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="iletisim" class="iletisim">
+  <div class="kap">
+    <h2>İletişim</h2>
+    <p>Bir fikrin, sorun ya da iş birliği teklifin varsa yazmaktan çekinme.</p>
+    <div class="baglantilar">
+      <a class="buton ana" href="mailto:ornek@mail.com">✉️ Mail gönder</a>
+      <a class="buton" href="https://github.com/Andromuro" target="_blank" rel="noopener">GitHub</a>
+      <a class="buton" href="#" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="yil"></span> Adın Soyadın · GitHub Pages ile yayında
+</footer>
+
+<script>document.getElementById("yil").textContent = new Date().getFullYear();</script>
+</body>
+</html>
